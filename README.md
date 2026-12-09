@@ -26,9 +26,18 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 第一次仍需先完成登入（見下方步驟 3）。手動方式如下：
 
 打包給沒有 Rust 的機器：執行 `.\package.ps1 -OutDir .\dist` 把主程式放到根目錄下的 `dist\`（不建子目錄），
-再用 Inno Setup 編譯 `muse-status.iss`（`ISCC.exe muse-status.iss`）產生同版
-`muse-status-setup-v<版號>.exe` 安裝程式（版號取自 Cargo.toml，0.1 起算）放在一起，
-雙擊走安裝精靈即可（可勾選開機啟動、安裝後啟動；靜默安裝加 `/VERYSILENT`）。
+再用 Inno Setup 編譯安裝程式（見下），主程式與安裝程式同放 `dist\`。
+
+### Inno Setup 安裝程式
+
+正式安裝程式由 Inno Setup 編譯，腳本為根目錄的 [`muse-status.iss`](muse-status.iss)：
+
+1. 安裝 Inno Setup 6 或更新版本：`winget install JRSoftware.InnoSetup`（或至 [Inno Setup 官方網站](https://jrsoftware.org/inno-setup/) 下載）。
+   若編譯時報 `ChineseTraditional.isl` 不存在，從 [官方翻譯頁](https://jrsoftware.org/inno-setup/translations) 下載繁體中文語言檔後，放到 Inno 目錄的 `Languages` 資料夾。
+2. 先建置主程式：`cargo build --release`（或 `.\package.ps1 -OutDir .\dist`）。
+3. 編譯安裝程式：`ISCC.exe muse-status.iss`，產出 `dist\muse-status-setup-v<版號>.exe`。
+4. 雙擊走安裝精靈（可勾選開機時自動啟動、安裝後啟動）；靜默安裝加 `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`，解除安裝用安裝目錄的 `unins000.exe` 或系統「應用程式」中的 muse-status。
+5. 發新版時版號要同步三處：`Cargo.toml` 的 `version`、`muse-status.iss` 的 `AppVersion` 與 `VersionInfoVersion`。
 
 ### 1. 前置需求
 

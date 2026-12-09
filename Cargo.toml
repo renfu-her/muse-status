@@ -1,0 +1,31 @@
+[package]
+name = "muse-status"
+version = "0.2.0"
+edition = "2021"
+description = "Windows 系統匣小程式：顯示 Muse（muse CLI）訂閱用量"
+license = "MIT"
+
+[[bin]]
+name = "muse-status"
+path = "src/main.rs"
+
+[dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_UI_Controls",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wait-timeout = "0.2"
+chrono = "0.4"
+
+[profile.release]
+lto = true
+strip = true
